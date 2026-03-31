@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Ana Clara 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #140024, #3d0070);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+/* CARROSSEL */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.slide {
+  position: absolute;
+  width: 250px;
+  height: 320px;
+  transition: 0.6s;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* POSIÇÕES */
+.active {
+  transform: translateX(0) scale(1.1);
+  z-index: 3;
+  opacity: 1;
+}
+
+.left {
+  transform: translateX(-200px) scale(0.9) rotateY(20deg);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.right {
+  transform: translateX(200px) scale(0.9) rotateY(-20deg);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.hidden {
+  transform: scale(0.7);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* TEXTO */
+.text {
+  margin: 40px auto 0;
+  width: 92%;
+  max-width: 520px; /* perfeito pra celular */
+
+  background: rgba(255,255,255,0.06);
+  padding: 22px 18px;
+  border-radius: 18px;
+
+  line-height: 1.7;
+  font-size: 15px;
+
+  backdrop-filter: blur(8px);
+  text-align: left;
+  white-space: pre-line;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .carousel {
+    height: 280px;
+  }
+
+  .slide {
+    width: 180px;
+    height: 240px;
+  }
+
+  .left { transform: translateX(-120px) scale(0.85); }
+  .right { transform: translateX(120px) scale(0.85); }
+}
+
+@media (max-width: 600px) {
+  .text {
+    width: 90%;
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding: 18px 16px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💜 Para Ana Clara</h1>
+
+  <div class="carousel">
+    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.20.35.jpeg"></div>
+    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.24.56 (1).jpeg"></div>
+    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.26.01.jpeg"></div>
+    <div class="slide"><img src="foto4.jpg"></div>
+  </div>
+
+  <div class="text">
+Bom… eu poderia começar essa carta de um jeito normal.
+
+Mas você não é normal, então não faz sentido.
+
+Feliz aniversário, Ana Clara.
+
+Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente, meio doidinha, com um humor questionável e uma habilidade impressionante de irritar… e, curiosamente, isso é exatamente o que faz você ser você.
+
+E não, isso não é um defeito.
+
+É o que faz você ser impossível de ignorar.
+
+Eu acho engraçado como você consegue ser tudo ao mesmo tempo:
+às vezes parece super inteligente… e às vezes dá uma bugada que chega a dar raiva (mas tudo bem, faz parte do pacote).
+
+Mas no meio disso tudo, tem uma coisa que não passa despercebida:
+o jeito que você carrega Deus.
+
+E isso, sem brincadeira nenhuma agora, é uma das coisas mais bonitas em você.
+
+Porque não é só sobre o que você fala…
+é sobre o que você transmite.
+
+Sobre ser você…
+continua assim.
+
+Ou melhor, continua sendo exatamente isso aí:
+um pouco confusa, um pouco caótica, um pouco engraçada demais…
+mas com um coração que, no fim, aponta pra coisa certa.
+
+Que Deus continue te moldando, te guiando e te aproximando cada vez mais dEle.
+
+Enfim…
+
+Feliz vida, doida.
+  </div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function updateCarousel() {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active", "left", "right", "hidden");
+
+    if (i === current) {
+      slide.classList.add("active");
+    } else if (i === (current - 1 + slides.length) % slides.length) {
+      slide.classList.add("left");
+    } else if (i === (current + 1) % slides.length) {
+      slide.classList.add("right");
+    } else {
+      slide.classList.add("hidden");
+    }
+  });
+}
+
+function nextSlide() {
+  current = (current + 1) % slides.length;
+  updateCarousel();
+}
+
+/* AUTO GIRO */
+setInterval(nextSlide, 3000);
+
+updateCarousel();
+</script>
+
+</body>
+</html>
