@@ -5,145 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para Ana Clara 💜</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
   background: radial-gradient(circle at top, #2a004d, #0d001a);
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
 }
 
-/* CONTAINER */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+/* NOVO: CONTAINER 3D */
+.flip-container {
+  perspective: 1000px;
+}
+
+/* POLAROID */
+.polaroid {
+  background: white;
+  padding: 15px 15px 40px 15px;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  transform: rotate(-3deg);
   text-align: center;
-  animation: fadePage 1.5s ease;
-}
 
-h1 {
-  font-weight: 300;
-}
-
-/* ANIMAÇÃO GERAL */
-@keyframes fadePage {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* CARROSSEL */
-.carousel {
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
   position: relative;
+}
+
+/* VIRAR */
+.polaroid.flip {
+  transform: rotateY(180deg) rotate(-3deg);
+}
+
+/* FACES */
+.face {
+  backface-visibility: hidden;
+}
+
+/* FRENTE */
+.front {
+}
+
+/* VERSO */
+.back {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 350px;
+  height: 100%;
+  background: #fff9f5;
+  border-radius: 10px;
+  transform: rotateY(180deg);
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1000px;
-  animation: slideUp 1.2s ease;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #5a00a8;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.slide {
-  position: absolute;
-  width: 250px;
+/* IMAGEM */
+.polaroid img {
+  width: 260px;
   height: 320px;
-  transition: 0.6s;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
-}
-
-.slide img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
+  border-radius: 5px;
 }
 
-/* POSIÇÕES */
-.active {
-  transform: translateX(0) scale(1.1);
-  z-index: 3;
-  opacity: 1;
+/* TEXTO POLAROID */
+.polaroid span {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #5a00a8;
 }
 
-.left {
-  transform: translateX(-200px) scale(0.9) rotateY(20deg);
-  opacity: 0.5;
-  z-index: 2;
-}
-
-.right {
-  transform: translateX(200px) scale(0.9) rotateY(-20deg);
-  opacity: 0.5;
-  z-index: 2;
-}
-
-.hidden {
-  transform: scale(0.7);
-  opacity: 0;
-  z-index: 1;
-}
-
-/* TEXTO EM CENAS */
-.text {
-  margin: 60px auto;
-  max-width: 520px;
-  padding: 0 15px;
-}
-
-.scene {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease;
-
+/* BOTÃO */
+.btn-open {
+  margin-top: 30px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #a855f7;
+  color: white;
   font-size: 15px;
-  line-height: 1.7;
-  margin-bottom: 22px;
-
-  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(168,85,247,0.5);
 }
 
-.scene.visible {
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s;
+}
+
+.modal.show {
   opacity: 1;
-  transform: translateY(0);
+  pointer-events: all;
 }
 
-/* DESTAQUES */
-.destaque {
-  color: #e0c3ff;
-  font-weight: 500;
-  text-shadow: 0 0 10px rgba(200,150,255,0.4);
+/* CARTA */
+.carta {
+  position: relative;
+  max-width: 600px;
+  width: 90%;
+  padding: 35px 25px;
+  background: #fff9f5;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  transform: rotate(-1deg);
+  font-family: 'Playfair Display', serif;
+}
+
+.carta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 28px,
+    rgba(0,0,0,0.03) 29px
+  );
+}
+
+/* PRIMEIRA LETRA */
+.carta p:first-of-type::first-letter {
+  font-size: 38px;
+  font-weight: bold;
+  float: left;
+  margin-right: 6px;
+  color: #5a00a8;
+}
+
+/* TEXTO */
+.carta p {
+  margin-bottom: 18px;
+  line-height: 1.8;
+  font-size: 16px;
+  text-align: justify;
+}
+
+/* TÍTULO */
+.carta h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 25px;
+  color: #5a00a8;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* DESTAQUE */
+.carta strong {
+  background: linear-gradient(transparent 60%, rgba(168,85,247,0.3) 60%);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* FECHAR */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
 }
 
 /* MOBILE */
 @media(max-width:600px){
-  .carousel {
-    height: 280px;
-  }
-
-  .slide {
-    width: 180px;
-    height: 240px;
-  }
-
-  .left { transform: translateX(-120px) scale(0.85); }
-  .right { transform: translateX(120px) scale(0.85); }
-
-  .scene {
-    font-size: 14.5px;
-    line-height: 1.6;
+  .polaroid img {
+    width: 200px;
+    height: 260px;
   }
 }
 </style>
@@ -151,118 +201,62 @@ h1 {
 
 <body>
 
-<div class="container">
-  <h1>💜 Para Ana Clara</h1>
+<!-- POLAROID -->
+<div class="flip-container" onclick="virarFoto()">
+  <div class="polaroid" id="foto">
 
-  <!-- CARROSSEL -->
-  <div class="carousel">
-    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.20.35.jpeg"></div>
-    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.24.56 (1).jpeg"></div>
-    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.26.01.jpeg"></div>
-    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.24.56 (1).jpeg"></div>
-  </div>
+    <div class="face front">
+      <img src="WhatsApp Image 2026-03-30 at 23.20.35.jpeg">
+      <span>minha doidinha favorita 💜</span>
+    </div>
 
-  <!-- TEXTO -->
-  <div class="text">
-
-    <p class="scene">Bom… eu poderia começar essa carta de um jeito normal.</p>
-
-    <p class="scene">Mas você não é normal, então não faz sentido.</p>
-
-    <p class="scene destaque">Feliz aniversário, Ana Clara.</p>
-
-    <p class="scene">
-    Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente, meio doidinha, com um humor questionável e uma habilidade impressionante de irritar… e, curiosamente, isso é exatamente o que faz você ser você.
-    </p>
-
-    <p class="scene">E não, isso não é um defeito.</p>
-
-    <p class="scene destaque">É o que faz você ser impossível de ignorar.</p>
-
-    <p class="scene">
-    Eu acho engraçado como você consegue ser tudo ao mesmo tempo: às vezes parece super inteligente… e às vezes dá uma bugada que chega a dar raiva (mas tudo bem, faz parte do pacote).
-    </p>
-
-    <p class="scene">
-    Mas no meio disso tudo, tem uma coisa que não passa despercebida: o jeito que você carrega Deus.
-    </p>
-
-    <p class="scene destaque">
-    E isso, sem brincadeira nenhuma agora, é uma das coisas mais bonitas em você.
-    </p>
-
-    <p class="scene">
-    Porque não é só sobre o que você fala… é sobre o que você transmite.
-    </p>
-
-    <p class="scene">Sobre ser você… continua assim.</p>
-
-    <p class="scene">
-    Ou melhor, continua sendo exatamente isso aí: um pouco confusa, um pouco caótica, um pouco engraçada demais… mas com um coração que, no fim, aponta pra coisa certa.
-    </p>
-
-    <p class="scene">
-    Que Deus continue te moldando, te guiando e te aproximando cada vez mais dEle — porque se você já é assim agora… imagina quando estiver ainda mais alinhada com o propósito dEle.
-    </p>
-
-    <p class="scene">Enfim…</p>
-
-    <p class="scene">
-    não é o melhor texto do mundo, mas foi pensado em você.
-    </p>
-
-    <p class="scene destaque">Feliz vida, doida.</p>
+    <div class="face back">
+      você nem imagina o quanto é especial 💜
+    </div>
 
   </div>
+</div>
 
+<!-- BOTÃO -->
+<button class="btn-open" onclick="abrirCarta()">💌 Ler carta</button>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="close" onclick="fecharCarta()">✕</div>
+
+  <div class="carta">
+
+  <h1>Para Ana Clara 💜</h1>
+
+  <p>Bom… eu poderia começar essa carta de um jeito normal.</p>
+  <p>Mas você não é normal, então não faz sentido.</p>
+  <p><strong>Feliz aniversário, Ana Clara.</strong></p>
+  <p>Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente...</p>
+  <p><strong>É o que faz você ser impossível de ignorar.</strong></p>
+  <p>Mas no meio disso tudo, tem uma coisa que não passa despercebida...</p>
+  <p><strong>E isso é uma das coisas mais bonitas em você.</strong></p>
+  <p>Porque não é só sobre o que você fala…</p>
+  <p>Sobre ser você… continua assim.</p>
+  <p><strong>Feliz vida, doida.</strong></p>
+
+  </div>
 </div>
 
 <script>
-/* CARROSSEL */
-const slides = document.querySelectorAll(".slide");
-let current = 0;
+const modal = document.getElementById("modal");
 
-function updateCarousel() {
-  slides.forEach((slide, i) => {
-    slide.classList.remove("active", "left", "right", "hidden");
-
-    if (i === current) {
-      slide.classList.add("active");
-    } else if (i === (current - 1 + slides.length) % slides.length) {
-      slide.classList.add("left");
-    } else if (i === (current + 1) % slides.length) {
-      slide.classList.add("right");
-    } else {
-      slide.classList.add("hidden");
-    }
-  });
+function abrirCarta() {
+  modal.classList.add("show");
 }
 
-function nextSlide() {
-  current = (current + 1) % slides.length;
-  updateCarousel();
+function fecharCarta() {
+  modal.classList.remove("show");
 }
 
-setInterval(nextSlide, 3000);
-updateCarousel();
-
-/* TEXTO ANIMAÇÃO */
-const scenes = document.querySelectorAll(".scene");
-
-function revealScenes() {
-  const trigger = window.innerHeight * 0.9;
-
-  scenes.forEach(scene => {
-    const top = scene.getBoundingClientRect().top;
-
-    if (top < trigger) {
-      scene.classList.add("visible");
-    }
-  });
+/* NOVO: VIRAR FOTO */
+function virarFoto(){
+  document.getElementById("foto").classList.toggle("flip");
 }
-
-window.addEventListener("scroll", revealScenes);
-window.addEventListener("load", revealScenes);
 </script>
 
 </body>
