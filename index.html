@@ -2,15 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para Ana Clara 💜</title>
 
 <style>
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #140024, #3d0070);
+  background: radial-gradient(circle at top, #2a004d, #0d001a);
   color: white;
-  overflow-x: hidden;
 }
 
 /* CONTAINER */
@@ -19,10 +19,17 @@ body {
   margin: auto;
   padding: 20px;
   text-align: center;
+  animation: fadePage 1.5s ease;
 }
 
 h1 {
   font-weight: 300;
+}
+
+/* ANIMAÇÃO GERAL */
+@keyframes fadePage {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* CARROSSEL */
@@ -34,6 +41,18 @@ h1 {
   align-items: center;
   justify-content: center;
   perspective: 1000px;
+  animation: slideUp 1.2s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .slide {
@@ -77,29 +96,35 @@ h1 {
   z-index: 1;
 }
 
-/* TEXTO */
+/* TEXTO EM CENAS */
 .text {
-  margin: 40px auto 0;
-  width: 92%;
-  max-width: 520px; /* perfeito pra celular */
-
-  background: rgba(255,255,255,0.06);
-  padding: 22px 18px;
-  border-radius: 18px;
-
-  line-height: 1.7;
-  font-size: 15px;
-
-  backdrop-filter: blur(8px);
-  text-align: left;
-  white-space: pre-line;
-
-  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  margin: 60px auto;
+  max-width: 520px;
+  padding: 0 15px;
 }
 
-@keyframes fadeIn {
-  from {opacity: 0; transform: translateY(20px);}
-  to {opacity: 1; transform: translateY(0);}
+.scene {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+
+  color: rgba(255,255,255,0.85);
+}
+
+.scene.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DESTAQUES */
+.destaque {
+  color: #e0c3ff;
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(200,150,255,0.4);
 }
 
 /* MOBILE */
@@ -115,17 +140,12 @@ h1 {
 
   .left { transform: translateX(-120px) scale(0.85); }
   .right { transform: translateX(120px) scale(0.85); }
-}
 
-@media (max-width: 600px) {
-  .text {
-    width: 90%;
+  .scene {
     font-size: 14.5px;
     line-height: 1.6;
-    padding: 18px 16px;
   }
 }
-
 </style>
 </head>
 
@@ -134,54 +154,71 @@ h1 {
 <div class="container">
   <h1>💜 Para Ana Clara</h1>
 
+  <!-- CARROSSEL -->
   <div class="carousel">
     <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.20.35.jpeg"></div>
     <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.24.56 (1).jpeg"></div>
     <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.26.01.jpeg"></div>
-    <div class="slide"><img src="foto4.jpg"></div>
+    <div class="slide"><img src="WhatsApp Image 2026-03-30 at 23.24.56 (1).jpeg"></div>
   </div>
 
+  <!-- TEXTO -->
   <div class="text">
-Bom… eu poderia começar essa carta de um jeito normal.
 
-Mas você não é normal, então não faz sentido.
+    <p class="scene">Bom… eu poderia começar essa carta de um jeito normal.</p>
 
-Feliz aniversário, Ana Clara.
+    <p class="scene">Mas você não é normal, então não faz sentido.</p>
 
-Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente, meio doidinha, com um humor questionável e uma habilidade impressionante de irritar… e, curiosamente, isso é exatamente o que faz você ser você.
+    <p class="scene destaque">Feliz aniversário, Ana Clara.</p>
 
-E não, isso não é um defeito.
+    <p class="scene">
+    Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente, meio doidinha, com um humor questionável e uma habilidade impressionante de irritar… e, curiosamente, isso é exatamente o que faz você ser você.
+    </p>
 
-É o que faz você ser impossível de ignorar.
+    <p class="scene">E não, isso não é um defeito.</p>
 
-Eu acho engraçado como você consegue ser tudo ao mesmo tempo:
-às vezes parece super inteligente… e às vezes dá uma bugada que chega a dar raiva (mas tudo bem, faz parte do pacote).
+    <p class="scene destaque">É o que faz você ser impossível de ignorar.</p>
 
-Mas no meio disso tudo, tem uma coisa que não passa despercebida:
-o jeito que você carrega Deus.
+    <p class="scene">
+    Eu acho engraçado como você consegue ser tudo ao mesmo tempo: às vezes parece super inteligente… e às vezes dá uma bugada que chega a dar raiva (mas tudo bem, faz parte do pacote).
+    </p>
 
-E isso, sem brincadeira nenhuma agora, é uma das coisas mais bonitas em você.
+    <p class="scene">
+    Mas no meio disso tudo, tem uma coisa que não passa despercebida: o jeito que você carrega Deus.
+    </p>
 
-Porque não é só sobre o que você fala…
-é sobre o que você transmite.
+    <p class="scene destaque">
+    E isso, sem brincadeira nenhuma agora, é uma das coisas mais bonitas em você.
+    </p>
 
-Sobre ser você…
-continua assim.
+    <p class="scene">
+    Porque não é só sobre o que você fala… é sobre o que você transmite.
+    </p>
 
-Ou melhor, continua sendo exatamente isso aí:
-um pouco confusa, um pouco caótica, um pouco engraçada demais…
-mas com um coração que, no fim, aponta pra coisa certa.
+    <p class="scene">Sobre ser você… continua assim.</p>
 
-Que Deus continue te moldando, te guiando e te aproximando cada vez mais dEle.
+    <p class="scene">
+    Ou melhor, continua sendo exatamente isso aí: um pouco confusa, um pouco caótica, um pouco engraçada demais… mas com um coração que, no fim, aponta pra coisa certa.
+    </p>
 
-Enfim…
+    <p class="scene">
+    Que Deus continue te moldando, te guiando e te aproximando cada vez mais dEle — porque se você já é assim agora… imagina quando estiver ainda mais alinhada com o propósito dEle.
+    </p>
 
-Feliz vida, doida.
+    <p class="scene">Enfim…</p>
+
+    <p class="scene">
+    não é o melhor texto do mundo, mas foi pensado em você.
+    </p>
+
+    <p class="scene destaque">Feliz vida, doida.</p>
+
   </div>
 
 </div>
 
 <script>
+/* CARROSSEL */
 const slides = document.querySelectorAll(".slide");
 let current = 0;
 
@@ -206,10 +243,26 @@ function nextSlide() {
   updateCarousel();
 }
 
-/* AUTO GIRO */
 setInterval(nextSlide, 3000);
-
 updateCarousel();
+
+/* TEXTO ANIMAÇÃO */
+const scenes = document.querySelectorAll(".scene");
+
+function revealScenes() {
+  const trigger = window.innerHeight * 0.9;
+
+  scenes.forEach(scene => {
+    const top = scene.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      scene.classList.add("visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealScenes);
+window.addEventListener("load", revealScenes);
 </script>
 
 </body>
