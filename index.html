@@ -39,6 +39,37 @@ body {
   position: relative;
 }
 
+/* ✨ ADESIVOS */
+.polaroid::before {
+  content: "⭐";
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  font-size: 22px;
+  transform: rotate(-20deg);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4));
+}
+
+.polaroid::after {
+  content: "💜";
+  position: absolute;
+  bottom: -15px;
+  right: -10px;
+  font-size: 20px;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4));
+}
+
+.sticker {
+  position: absolute;
+  font-size: 18px;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4));
+}
+
+.s1 { top: 20px; right: -18px; transform: rotate(10deg); }
+.s2 { bottom: 25px; left: -18px; transform: rotate(-15deg); }
+.s3 { top: -25px; right: 40px; transform: rotate(25deg); }
+
 /* VIRAR */
 .polaroid.flip {
   transform: rotateY(180deg) rotate(-3deg);
@@ -220,6 +251,12 @@ body {
 <body>
 
 <div class="flip-container" onclick="virarFoto()">
+
+  <!-- ADESIVOS EXTRAS -->
+  <div class="sticker s1">✨</div>
+  <div class="sticker s2">💫</div>
+  <div class="sticker s3">🌙</div>
+
   <div class="polaroid" id="foto">
 
     <div class="face front">
@@ -244,27 +281,18 @@ body {
   <div class="carta">
     <h1>Para Ana Clara 💜</h1>
 
-   <p>Eu até poderia começar essa carta de um jeito normal…</p>
-
+<p>Eu até poderia começar essa carta de um jeito normal…</p>
 <p>Mas você nunca foi normal, então não faria sentido.</p>
-
 <p><strong>Feliz vida, Patinha</strong></p>
-
 <p>No meio de tanta gente “igual”, você simplesmente é diferente…</p>
-
 <p><strong>E é exatamente isso que te torna impossível de ignorar.</strong></p>
-
 <p>Seu jeito, suas manias, seu humor… tudo em você tem vida.</p>
-
 <p>E no meio disso tudo, tem algo que brilha mais forte do que qualquer coisa…</p>
-
 <p><strong>A presença de Deus em você.</strong></p>
-
 <p>E isso… é o que mais te torna linda.</p>
-
 <p>Então continua sendo você… sem filtro, sem padrão, sem tentar caber em nada.</p>
-
 <p><strong>Feliz vida, minha doidinha 💜</strong></p>
+
   </div>
 </div>
 
