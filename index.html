@@ -19,9 +19,10 @@ body {
   overflow: hidden;
 }
 
-/* NOVO: CONTAINER 3D */
+/* CONTAINER */
 .flip-container {
   perspective: 1000px;
+  position: relative;
 }
 
 /* POLAROID */
@@ -46,10 +47,6 @@ body {
 /* FACES */
 .face {
   backface-visibility: hidden;
-}
-
-/* FRENTE */
-.front {
 }
 
 /* VERSO */
@@ -87,6 +84,29 @@ body {
   font-family: 'Dancing Script', cursive;
   font-size: 20px;
   color: #5a00a8;
+}
+
+/* BILHETINHO */
+.hint {
+  position: absolute;
+  right: -70px;
+  top: 10px;
+  background: #fff9f5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 14px;
+  color: #5a00a8;
+  transform: rotate(8deg);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: flutuar 2s infinite ease-in-out;
+  transition: 0.5s;
+}
+
+@keyframes flutuar {
+  0% { transform: translateY(0) rotate(8deg); }
+  50% { transform: translateY(-5px) rotate(8deg); }
+  100% { transform: translateY(0) rotate(8deg); }
 }
 
 /* BOTÃO */
@@ -146,7 +166,6 @@ body {
   );
 }
 
-/* PRIMEIRA LETRA */
 .carta p:first-of-type::first-letter {
   font-size: 38px;
   font-weight: bold;
@@ -155,7 +174,6 @@ body {
   color: #5a00a8;
 }
 
-/* TEXTO */
 .carta p {
   margin-bottom: 18px;
   line-height: 1.8;
@@ -163,7 +181,6 @@ body {
   text-align: justify;
 }
 
-/* TÍTULO */
 .carta h1 {
   text-align: center;
   font-size: 24px;
@@ -172,14 +189,12 @@ body {
   font-family: 'Dancing Script', cursive;
 }
 
-/* DESTAQUE */
 .carta strong {
   background: linear-gradient(transparent 60%, rgba(168,85,247,0.3) 60%);
   padding: 2px 4px;
   border-radius: 4px;
 }
 
-/* FECHAR */
 .close {
   position: absolute;
   top: 20px;
@@ -189,11 +204,14 @@ body {
   cursor: pointer;
 }
 
-/* MOBILE */
 @media(max-width:600px){
   .polaroid img {
     width: 200px;
     height: 260px;
+  }
+
+  .hint {
+    display: none;
   }
 }
 </style>
@@ -201,7 +219,6 @@ body {
 
 <body>
 
-<!-- POLAROID -->
 <div class="flip-container" onclick="virarFoto()">
   <div class="polaroid" id="foto">
 
@@ -215,30 +232,28 @@ body {
     </div>
 
   </div>
+
+  <div class="hint" id="hint">vira a foto 😉</div>
 </div>
 
-<!-- BOTÃO -->
 <button class="btn-open" onclick="abrirCarta()">💌 Ler carta</button>
 
-<!-- MODAL -->
 <div class="modal" id="modal">
   <div class="close" onclick="fecharCarta()">✕</div>
 
   <div class="carta">
+    <h1>Para Ana Clara 💜</h1>
 
-  <h1>Para Ana Clara 💜</h1>
-
-  <p>Bom… eu poderia começar essa carta de um jeito normal.</p>
-  <p>Mas você não é normal, então não faz sentido.</p>
-  <p><strong>Feliz aniversário, Ana Clara.</strong></p>
-  <p>Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente...</p>
-  <p><strong>É o que faz você ser impossível de ignorar.</strong></p>
-  <p>Mas no meio disso tudo, tem uma coisa que não passa despercebida...</p>
-  <p><strong>E isso é uma das coisas mais bonitas em você.</strong></p>
-  <p>Porque não é só sobre o que você fala…</p>
-  <p>Sobre ser você… continua assim.</p>
-  <p><strong>Feliz vida, doida.</strong></p>
-
+    <p>Bom… eu poderia começar essa carta de um jeito normal.</p>
+    <p>Mas você não é normal, então não faz sentido.</p>
+    <p><strong>Feliz aniversário, Ana Clara.</strong></p>
+    <p>Sendo bem sincero… entre tantas pessoas “certinhas”, Deus resolveu criar você toda diferente...</p>
+    <p><strong>É o que faz você ser impossível de ignorar.</strong></p>
+    <p>Mas no meio disso tudo, tem uma coisa que não passa despercebida...</p>
+    <p><strong>E isso é uma das coisas mais bonitas em você.</strong></p>
+    <p>Porque não é só sobre o que você fala…</p>
+    <p>Sobre ser você… continua assim.</p>
+    <p><strong>Feliz vida, doida.</strong></p>
   </div>
 </div>
 
@@ -253,9 +268,18 @@ function fecharCarta() {
   modal.classList.remove("show");
 }
 
-/* NOVO: VIRAR FOTO */
 function virarFoto(){
-  document.getElementById("foto").classList.toggle("flip");
+  const foto = document.getElementById("foto");
+  const hint = document.getElementById("hint");
+
+  foto.classList.toggle("flip");
+
+  if(hint){
+    hint.style.opacity = "0";
+    setTimeout(() => {
+      hint.style.display = "none";
+    }, 500);
+  }
 }
 </script>
 
